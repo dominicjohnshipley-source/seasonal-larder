@@ -269,6 +269,32 @@ dialog.sheet[open]{animation:up .22s ease-out}
 .card-add.on{background:var(--ink);color:var(--paper)}
 .nodata{font-size:16px;color:var(--ink-soft)}
 
+/* Pairings */
+.famtag{color:var(--k);font-weight:700}
+.pk-key{font-size:15px;color:var(--ink-soft);margin:0 0 6px}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.prow{width:100%;text-align:left;border:1.3px solid var(--rule);border-radius:var(--wob2);padding:8px 10px;display:flex;flex-direction:column;gap:3px;color:var(--ink);opacity:.7}
+.prow.in{opacity:1;border-color:transparent;background:
+  radial-gradient(ellipse 50% 90% at 12% 30%, color-mix(in srgb,var(--w) 38%,transparent), transparent 75%),color-mix(in srgb,var(--w) 12%,transparent)}
+.plist li:nth-child(even) .prow{border-radius:var(--wob)}
+.pname{display:flex;align-items:center;gap:6px;font-size:18px;flex-wrap:wrap}
+.pname .ico{width:24px;height:24px}
+.tag{font-family:var(--f-script);font-weight:700;font-size:16px;color:var(--k);margin-left:2px}
+.tag.off{color:var(--ink-soft);font-weight:500}
+.pnote{font-size:15.5px;line-height:1.4;color:var(--ink)}
+.ftline{margin:4px 0 0;padding:10px 12px;border:1.3px dashed var(--ink-soft);border-radius:var(--wob);font-size:15.5px;line-height:1.4;color:var(--ink-soft)}
+.ftline b{color:var(--ink)}
+.ptools{display:flex;flex-direction:column;gap:10px;padding-top:10px}
+.fam-jump{margin-top:2px}
+.fam{margin-top:24px}
+.fam h2{display:flex;align-items:center;gap:10px;font-family:var(--f-letter);font-size:34px;letter-spacing:.03em;color:var(--k);line-height:1}
+.fam h2 .n{margin-left:auto;font-family:var(--f-script);font-size:20px;color:var(--ink-soft);letter-spacing:0}
+.fdot{width:26px;height:22px;border-radius:var(--wob);background:radial-gradient(ellipse 60% 70% at 35% 40%, var(--w), color-mix(in srgb,var(--w) 50%,transparent))}
+.fdesc{margin:4px 0 10px;font-size:16px;color:var(--ink-soft)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips .chip{padding:4px 10px 4px 6px}
+.fchips .chip.off{opacity:.5}
+
 /* Settings + welcome */
 .setgroup{display:flex;flex-direction:column;gap:12px;padding-bottom:14px;border-bottom:1px dashed var(--rule)}
 .setgroup h4{margin:0;font-family:var(--f-letter);font-size:30px;letter-spacing:.04em;color:var(--k);line-height:1}
@@ -315,9 +341,10 @@ input.line::placeholder{color:var(--ink-soft)}
 .pill svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.2;fill:none;opacity:.6}
 .tray-empty{font-family:var(--f-script);font-size:20px;color:var(--ink-soft)}
 .linkbtn{border:0;color:var(--ink-soft);font-size:16px;text-decoration:underline wavy;text-underline-offset:4px;padding:6px 2px;white-space:nowrap}
-.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:8px 10px;height:var(--nav-h)}
-.tab{white-space:nowrap;border:1.6px solid var(--ink);border-radius:var(--wob);font-family:var(--f-letter);font-size:25px;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink)}
+.nav{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;padding-block:8px 10px;height:var(--nav-h)}
+.tab{white-space:nowrap;min-width:0;overflow:hidden;border:1.6px solid var(--ink);border-radius:var(--wob);font-family:var(--f-letter);font-size:clamp(20px,6vw,25px);letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink)}
 .tab+.tab{border-radius:var(--wob2)}
+.tab+.tab+.tab{border-radius:var(--wob)}
 .tab[aria-current="page"]{background:var(--ink);color:var(--paper)}
 .tab .ct{font-family:var(--f-hand);font-size:15px;letter-spacing:0;background:#F28C5B;color:#2B2723;border-radius:var(--wob2);padding:0 8px;min-width:24px;line-height:1.5}
 
@@ -402,6 +429,19 @@ textarea{width:100%;border:1.6px solid var(--ink);border-radius:var(--wob);backg
     </div>
   </section>
 
+  <section id="v-pairs" hidden>
+    <div class="pv">
+      <div class="pv-head">
+        <span class="script">browse by flavour</span>
+        <h1 class="big c-meat">Pairings</h1>
+        <p>Sixteen flavour families. Tap an ingredient to see what it goes with, and why.</p>
+        <svg class="squiggle" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 50 3, 100 9, 150 6 S 250 3, 300 7 S 360 8, 398 5"/></svg>
+      </div>
+      <div class="ptools" id="pTools"></div>
+      <div id="pBody"></div>
+    </div>
+  </section>
+
   <section id="v-prompt" hidden>
     <div class="pv">
       <div class="pv-head">
@@ -420,7 +460,8 @@ textarea{width:100%;border:1.6px solid var(--ink);border-radius:var(--wob);backg
     <div class="tray" id="tray"></div>
     <nav class="nav">
       <button class="tab" id="tabPick" data-view="pick">Ingredients</button>
-      <button class="tab" id="tabPrompt" data-view="prompt">Recipe prompt <span class="ct" id="navCt">0</span></button>
+      <button class="tab" id="tabPairs" data-view="pairs">Pairings</button>
+      <button class="tab" id="tabPrompt" data-view="prompt">Recipes <span class="ct" id="navCt">0</span></button>
     </nav>
   </div>
 </div>
@@ -452,6 +493,42 @@ const ICONS={
  nut:DAB+'<path class="ln" d="M6.6 11.4c-.2 4.2 2.4 8 5.4 8.4 3.1-.4 5.6-4.1 5.4-8.4"/><path class="ln" d="M5.4 11.5c.2-3 3-4.8 6.6-4.8 3.6 0 6.4 1.8 6.6 4.8-4.4.7-8.8.7-13.2 0z"/><path class="ln" d="M12 6.7c0-1.2.3-2.3 1-3.2M7.8 9.4l1 .2M11 8.6l.9.2M14.2 9.2l.9.2"/>'
 };
 const ico=(k,cls)=>`<span class="ico${cls?" "+cls:""}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[k]||""}</svg></span>`;
+
+/* Flavour families. Descriptions are the app's own. Colours: wash, ink (light), ink (dark) */
+const FAMILIES=[
+ ["Roasted","#A27650","#6E4A2C","#D2A77F","Toasty, bitter-sweet and browned."],
+ ["Meaty","#C46A8C","#8A2E52","#E592B2","Savoury and rich: meat, game and what stands in for them."],
+ ["Cheesy","#E4C65C","#7E6514","#E9CF75","Salty, tangy and milky."],
+ ["Earthy","#B08C62","#6F5232","#DDB98D","Of the soil: roots, mushrooms and pulses."],
+ ["Mustardy","#D9B83A","#7A6510","#E5CA5E","A peppery heat that goes up your nose."],
+ ["Sulphurous","#D8CB4E","#6E6810","#DCD46E","The onion, garlic and cabbage clan, sweet once cooked."],
+ ["Marine","#4FA8B3","#1F6670","#7FCAD3","Fish and shellfish: sweet, briny, of the sea."],
+ ["Brine & Salt","#86C7B7","#2C7464","#93D6C6","Cured, smoked and salty: seasoning in its own right."],
+ ["Green & Grassy","#8DC363","#3F7A2A","#9DD27C","Fresh and green: peas, leaves and soft herbs."],
+ ["Spicy","#E58763","#A8431F","#F2A17F","Warmth and pungency: chilli, basil and sweet spice."],
+ ["Woodland","#7FA05A","#46662A","#A6C77F","Mellow, sweet roots and nuts."],
+ ["Fresh Fruity","#EE8590","#B13A4A","#F4A0A8","Bright, juicy and sharp."],
+ ["Creamy Fruity","#F3B28F","#A35A2E","#F6BE9E","Soft, lush and fragrant."],
+ ["Citrusy","#D6D24A","#6C6A0E","#DCD96A","Zesty, sour and aromatic."],
+ ["Berry & Bush","#9A6189","#6B3560","#D69BC5","Resinous herbs and dark hedgerow berries."],
+ ["Floral Fruity","#D0619A","#93305F","#EC97C0","Perfumed and honeyed."]
+];
+const FAMSLUG=f=>"f-"+f.toLowerCase().replace(/[^a-z]+/g,"-");
+(function(){let css="";FAMILIES.forEach(([n,w,k,kd])=>{const c="."+FAMSLUG(n);css+=`${c}{--w:${w};--k:${k}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ${c}{--k:${kd}}}:root[data-theme="dark"] ${c}{--k:${kd}}`});
+  const st=document.createElement("style");st.textContent=css;document.head.appendChild(st)})();
+/* The Flavour Thesaurus headings by family, for "look it up in your copy" links. UK name, then US-edition name where it differs */
+const FT={Roasted:"Chocolate,Coffee,Peanut",Meaty:"Chicken,Pork,Black Pudding,Liver,Beef,Lamb",Cheesy:"Goat's Cheese,Washed-rind Cheese,Blue Cheese,Hard Cheese,Soft Cheese",
+ Earthy:"Mushroom,Aubergine,Cumin,Beetroot,Potato,Celery",Mustardy:"Watercress,Caper,Horseradish",Sulphurous:"Onion,Garlic,Truffle,Cabbage,Swede,Cauliflower,Broccoli,Globe Artichoke,Asparagus,Egg",
+ Marine:"Shellfish,White Fish,Oyster,Caviar,Oily Fish","Brine & Salt":"Anchovy,Smoked Fish,Bacon,Prosciutto,Olive","Green & Grassy":"Saffron,Anise,Cucumber,Dill,Parsley,Coriander Leaf,Avocado,Pea,Bell Pepper",
+ Spicy:"Chilli,Basil,Cinnamon,Clove,Nutmeg",Woodland:"Parsnip,Carrot,Butternut Squash,Chestnut,Walnut,Hazelnut,Almond","Fresh Fruity":"Cherry,Watermelon,Grape,Rhubarb,Tomato,Strawberry,Pineapple,Apple,Pear",
+ "Creamy Fruity":"Banana,Melon,Apricot,Peach,Coconut,Mango",Citrusy:"Orange,Grapefruit,Lime,Lemon,Ginger,Cardamom","Berry & Bush":"Rosemary,Sage,Juniper,Thyme,Mint,Blackcurrant,Blackberry,Blueberry","Floral Fruity":"Fig,Rose,Coriander Seed,Vanilla"};
+const FT_FAMILY={};Object.entries(FT).forEach(([f,l])=>l.split(",").forEach(h=>FT_FAMILY[h]=f));
+const US_NAME={Aubergine:"Eggplant",Beetroot:"Beet",Swede:"Rutabaga","Coriander Leaf":"Cilantro",Chilli:"Chili",Sulphurous:"Sulfurous"};
+function ftLine(inf){if(!inf||!inf.ft||!FT_FAMILY[inf.ft])return "";const h=inf.ft,f=FT_FAMILY[h];
+  const us=[US_NAME[h]?`“${US_NAME[h]}”`:"",US_NAME[f]?`“${US_NAME[f]}”`:""].filter(Boolean);
+  const usNote=us.length?` In US editions: ${us.join(", ")}.`:"";
+  return inf.ftExact?`More in <i>The Flavour Thesaurus</i>, under <b>${esc(h)}</b> (${esc(f)}).${usNote}`
+    :`Not its own entry in <i>The Flavour Thesaurus</i>. The closest is <b>${esc(h)}</b> (${esc(f)}).${usNote}`}
 
 /* name | category | season months | peak months | flags | origin
    flags: y = all year, i = from a nearby country (origin given), d = vegetarian but not vegan (dairy or eggs) */
@@ -846,11 +923,15 @@ $("#soon").addEventListener("click",e=>{const b=e.target.closest("[data-soon]");
 
 /* Ingredient notes + pairings (info.json, loaded in the background) */
 let INFO=null;const PAIR={};
+let PNOTES={};
+fetch("pairs.json").then(r=>r.ok?r.json():null).then(j=>{if(j){PNOTES=j;if(cardId)renderCard()}}).catch(()=>{});
+const pnote=(a,b)=>PNOTES[[a,b].sort().join("|")]||"";
 fetch("info.json").then(r=>r.ok?r.json():null).then(j=>{if(!j)return;INFO=j;
   DATA.forEach(d=>PAIR[d.id]=new Set());
   Object.entries(j).forEach(([n,v])=>{const a=BYNAME[n];if(!a)return;(v.pairs||[]).forEach(p=>{const b=BYNAME[p];if(b&&b!==a){PAIR[a.id].add(b.id);PAIR[b.id].add(a.id)}})});
   if(cardId)renderCard();
   if(state.pairWith)renderList();
+  if(view==="pairs")renderPairs();
 }).catch(()=>{});
 const linked=(a,b)=>!!(PAIR[a.id]&&PAIR[a.id].has(b.id));
 
@@ -877,7 +958,11 @@ function renderCard(){
   let body="";
   if(inf){
     const mo=state.month||NOW;
-    const pairs=(inf.pairs||[]).map(n=>BYNAME[n]).filter(Boolean).sort((a,b)=>b.months.has(mo)-a.months.has(mo));
+    const own=(inf.pairs||[]).map(n=>BYNAME[n]).filter(Boolean);
+    const rev=[...(PAIR[d.id]||[])].map(id=>BYID[id]).filter(p=>p&&!own.includes(p));
+    const inS=p=>p.months.has(mo);
+    const pairs=[...own,...rev].sort((a,b)=>(inS(b)-inS(a))||(own.includes(b)-own.includes(a)));
+    const shown=cardAllPairs?pairs:pairs.slice(0,10);
     body=`<p class="about">${esc(inf.about)}</p>
     ${inf.caution?`<div class="caution"><b>Take care:</b>${esc(inf.caution)}</div>`:""}
     <div class="facts">
@@ -885,24 +970,50 @@ function renderCard(){
       <div class="fact"><h4>storing</h4><p>${esc(inf.store)}</p></div>
       <div class="fact"><h4>prep &amp; cooking</h4><p>${esc(inf.prep)}</p></div>
       ${inf.waste?`<div class="fact waste"><h4>nothing wasted</h4><p>${esc(inf.waste)}</p></div>`:""}
-      ${pairs.length?`<div class="fact"><h4>goes well with</h4><div class="pairs">${pairs.map(p=>`<button class="chip c-${p.cat}${p.months.has(mo)?"":" off"}" data-card="${p.id}" aria-pressed="${state.sel.has(p.id)}">${ico(p.cat)}${esc(p.name)}</button>`).join("")}</div></div>`:""}
+      ${pairs.length?`<div class="fact pairings" id="pairsSec"><h4>pairings</h4><p class="pk-key">${inS(d)||d.year?"In season with it now are highlighted.":"Highlighted ones are in season "+(state.month?"in "+MONTHS[state.month-1]:"now")+"."}</p>
+        <ul class="plist">${shown.map(p=>{const n=pnote(d.name,p.name),on=inS(p);return `<li><button class="prow c-${p.cat}${on?" in":""}" data-card="${p.id}">
+          <span class="pname">${ico(p.cat)}${esc(p.name)}${on?`<span class="tag">${p.year?"all year":"in season"}</span>`:`<span class="tag off">${p.year?"all year":"back in "+M3[nextIn(p)-1]}</span>`}</span>
+          ${n?`<span class="pnote">${esc(n)}</span>`:""}</button></li>`}).join("")}</ul>
+        ${pairs.length>shown.length?`<button class="linkbtn" id="allPairs">show all ${pairs.length} pairings</button>`:""}</div>`:""}
       ${inf.extras&&inf.extras.length?`<div class="fact"><h4>and from the cupboard</h4><div class="extras">${inf.extras.map(esc).join(" · ")}</div></div>`:""}
       ${PAIR[d.id]&&PAIR[d.id].size?`<button class="findpairs" data-pairwith="${d.id}">Show what goes with ${esc(d.name.toLowerCase())} →</button>`:""}
+      ${ftLine(inf)?`<p class="ftline">${ftLine(inf)}</p>`:""}
     </div>`;
   }else body=`<p class="nodata">${INFO===null?"Loading notes…":"No notes for this one yet."}</p>`;
   const el=$("#cardIn");el.className="sheet-in c-"+d.cat;
   el.innerHTML=`<div class="grab"></div>
-  <div class="card-head">${ico(d.cat)}<div><div class="cat">${esc(CATNAME[d.cat].toLowerCase())}${d.imp?" · from "+esc(d.origin):""}${d.dairy?" · vegetarian, not vegan":""}</div><h2 id="cardTitle">${esc(d.name)}</h2></div>
+  <div class="card-head">${ico(d.cat)}<div><div class="cat">${esc(CATNAME[d.cat].toLowerCase())}${inf&&inf.family?` · <span class="famtag ${FAMSLUG(inf.family)}">${esc(inf.family.toLowerCase())}</span>`:""}${d.imp?" · from "+esc(d.origin):""}${d.dairy?" · vegetarian, not vegan":""}</div><h2 id="cardTitle">${esc(d.name)}</h2></div>
     <button class="x" id="cardClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="status${st.out?" out":""}">${esc(st.t)}</div>
   <div class="card-bar">${bar}</div>
   ${body}
   <div class="card-foot"><button class="card-add${on?" on":""}" id="cardAdd">${on?"✓ In your basket":"+ Add to basket"}</button></div>`;
 }
-function openCard(id){
-  sheetMode="card";cardId=id;renderCard();const dlg=$("#card");
+let cardAllPairs=false;
+let pairSeason=true;
+function famOf(d){return INFO&&INFO[d.name]&&INFO[d.name].family}
+function renderPairs(){
+  const m=state.month||NOW,hid=hiddenCats();
+  const pool=DATA.filter(d=>(!d.imp||state.near||state.sel.has(d.id))&&!(hid.length&&(hid.includes(d.cat)||(hid.includes("dairy")&&d.dairy)))&&(!pairSeason||d.months.has(m)));
+  $("#pTools").innerHTML=`<label class="switch"><span class="sw-txt">In season in ${MONTHS[m-1]} only<small class="sub">${pairSeason?"Turn off to browse every ingredient.":"Showing every ingredient. Out-of-season ones are faded."}</small></span><input type="checkbox" id="pSeason" ${pairSeason?"checked":""}></label>
+    <div class="cats fam-jump">${FAMILIES.map(([f])=>{const n=pool.filter(d=>famOf(d)===f).length;return n?`<button class="chip ${FAMSLUG(f)}" data-jump="${FAMSLUG(f)}">${esc(f)} <span class="n">${n}</span></button>`:""}).join("")}</div>`;
+  if(!INFO){$("#pBody").innerHTML=`<p class="nodata">Loading flavour notes…</p>`;return}
+  $("#pBody").innerHTML=FAMILIES.map(([f,,,,desc])=>{
+    const g=pool.filter(d=>famOf(d)===f).sort((a,b)=>(b.months.has(m)-a.months.has(m))||a.name.localeCompare(b.name));if(!g.length)return "";
+    return `<section class="fam ${FAMSLUG(f)}" id="${FAMSLUG(f)}"><h2><span class="fdot"></span>${esc(f)}<span class="n">${g.length}</span></h2><p class="fdesc">${esc(desc)}</p>
+      <div class="fchips">${g.map(d=>`<button class="chip c-${d.cat}${d.months.has(m)?"":" off"}" data-pcard="${d.id}" aria-pressed="${state.sel.has(d.id)}">${ico(d.cat)}${esc(d.name)}</button>`).join("")}</div></section>`}).join("");
+}
+$("#v-pairs").addEventListener("click",e=>{
+  const c=e.target.closest("[data-pcard]");if(c){openCard(c.dataset.pcard,"pairs");return}
+  const j=e.target.closest("[data-jump]");if(j){const t=document.getElementById(j.dataset.jump);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-12,behavior:"smooth"})}
+});
+$("#v-pairs").addEventListener("change",e=>{if(e.target.id==="pSeason"){pairSeason=e.target.checked;renderPairs()}});
+function nextIn(p){let k=NOW,n=0;while(!p.months.has(k)&&n<12){k=k%12+1;n++}return k}
+function openCard(id,focus){
+  sheetMode="card";cardId=id;cardAllPairs=false;renderCard();const dlg=$("#card");
   if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}try{history.pushState({card:1},"")}catch(e){}}
   $("#cardIn").scrollTop=0;
+  if(focus==="pairs"){const sec=$("#pairsSec");if(sec)$("#cardIn").scrollTop=sec.offsetTop-70}
 }
 function closeCard(fromPop){const dlg=$("#card");if(!dlg.open)return;try{dlg.close()}catch(e){dlg.removeAttribute("open")}cardId=null;
   if(sheetMode==="welcome"){state.prefs.welcomed=true;save()}if(sheetMode==="settings")afterSettings();sheetMode=null;
@@ -994,6 +1105,7 @@ $("#card").addEventListener("click",e=>{
   if(e.target===$("#card")){closeCard();return}
   if(e.target.closest("#cardClose")){closeCard();return}
   if(e.target.closest("#cardAdd")){toggle(cardId);renderCard();return}
+  if(e.target.closest("#allPairs")){cardAllPairs=true;const t=$("#cardIn").scrollTop;renderCard();$("#cardIn").scrollTop=t;return}
   const pwb=e.target.closest("[data-pairwith]");if(pwb){const id=pwb.dataset.pairwith;closeCard();if(view!=="pick")setView("pick");setPairWith(id);return}
   if(e.target.closest("#picShare")){sharePicture();return}
   const c=e.target.closest("[data-card]");if(c)openCard(c.dataset.card);
@@ -1137,6 +1249,7 @@ function toggle(id){
   if(li){const on=state.sel.has(id);li.classList.toggle("sel",on);li.setAttribute("aria-pressed",on);li.querySelector(".add").innerHTML=on?ICON_TICK:ICON_PLUS}
   renderTray();renderSoon();
   if(view==="prompt")renderPrompt();
+  if(view==="pairs")renderPairs();
 }
 $("#list").addEventListener("click",e=>{const inf=e.target.closest("[data-info]");if(inf){openCard(inf.dataset.info);return}const li=e.target.closest(".item");if(li)toggle(li.dataset.id)});
 $("#list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("item")){e.preventDefault();toggle(e.target.dataset.id)}});
@@ -1308,11 +1421,13 @@ let tt;function toast(m,undo){const t=$("#toast");t.textContent=m;t.style.pointe
 /* views */
 let view="pick";
 function setView(v,fromHash){
-  view=v==="prompt"?"prompt":"pick";
-  $("#v-pick").hidden=view!=="pick";$("#v-prompt").hidden=view!=="prompt";
+  view=v==="prompt"?"prompt":v==="pairs"?"pairs":"pick";
+  $("#v-pick").hidden=view!=="pick";$("#v-prompt").hidden=view!=="prompt";$("#v-pairs").hidden=view!=="pairs";
   $("#tabPick").setAttribute("aria-current",view==="pick"?"page":"false");
+  $("#tabPairs").setAttribute("aria-current",view==="pairs"?"page":"false");
   $("#tabPrompt").setAttribute("aria-current",view==="prompt"?"page":"false");
   if(view==="prompt")renderPrompt();
+  if(view==="pairs")renderPairs();
   if(!fromHash){try{history.replaceState(null,"","#"+view)}catch(e){location.hash=view}}
   window.scrollTo(0,0);
 }

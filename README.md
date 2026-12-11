@@ -20,6 +20,8 @@ Seasonal Larder lists over 220 ingredients (vegetables, fruit, herbs, wild and f
 - **Nothing wasted:** every ingredient card has a tip for using the bits people usually throw away.
 - **Light and dark:** a paper theme for the day and a "kitchen at night" dark theme, following your phone or set by hand.
 - **Welcome tour:** a short three-step introduction the first time you open it.
+- **Pairings:** browse every ingredient by flavour family (Roasted, Meaty, Cheesy, Earthy, Mustardy, Sulphurous, Marine, Brine & Salt, Green & Grassy, Spicy, Woodland, Fresh Fruity, Creamy Fruity, Citrusy, Berry & Bush, Floral Fruity), in season or all year. Each ingredient card lists what it goes with, in-season partners first, with a short note on why the pairing works and how to use it.
+- **Look it up:** each card points to the matching entry in *The Flavour Thesaurus* by Niki Segnit, so you can read more in your own copy. The app doesn't reproduce anything from the book; the families and entry names are used only as a cross-reference, and all notes are the app's own.
 - **Surprise me:** one tap builds a basket of things that are at their best this month and go well together. It follows the diet set on the recipe page, so a vegan or vegetarian setting builds the basket around a plant protein.
 - **Recipe prompt:** set servings, meal, time, diet, cuisine (23 to choose from, or type your own), mood, skill level and number of ideas. Then copy the prompt, send it to any app with your phone's share button, or open it straight in ChatGPT, Claude, Perplexity, Copilot or Gemini.
 - **Installable and offline:** add it to your home screen and it works without a signal once you've opened it. On Android, use Chrome's menu → *Add to Home screen*. On iPhone, use Safari's Share button → *Add to Home Screen*.
@@ -54,7 +56,7 @@ Spotted a season that's wrong? Open an issue or a pull request.
 
 ### Ingredient notes
 
-The ingredient cards are in `info.json`, one entry per ingredient name, with `about`, `choose`, `store`, `prep`, `pairs` (other ingredient names from the list, which Surprise me uses to build baskets that go together), `extras`, `waste` (a zero-waste tip) and an optional `caution`. The notes are general kitchen guidance. Always be certain of the identification before eating anything foraged.
+The ingredient cards are in `info.json`, one entry per ingredient name, with `about`, `choose`, `store`, `prep`, `pairs` (other ingredient names from the list, which Surprise me uses to build baskets that go together), `extras`, `waste` (a zero-waste tip), `family` (flavour family), `ft` and `ftExact` (the matching *Flavour Thesaurus* entry, and whether it's an exact match or the nearest one) and an optional `caution`. Pairing notes are in `pairs.json`, keyed by the two ingredient names in alphabetical order, joined with `|`. The notes are general kitchen guidance. Always be certain of the identification before eating anything foraged.
 
 ### Editing the data
 
